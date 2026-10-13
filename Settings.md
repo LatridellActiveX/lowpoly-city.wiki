@@ -10,3 +10,12 @@ Open the **☰ menu** at the top-left and choose **⚙️ Settings**. Changes ap
 | Day/night cycle | on | off pins the sky at noon |
 
 Code: `src/sim/settings.ts` holds the data and `src/ui/menu.ts` draws the panel.
+
+## PR 5 additions
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| 🔄 Camera rotation speed | 0.25–2× | 1× | Multiplies middle-drag orbit sensitivity. The base rate was halved in PR 5. |
+| ✋ Camera pan speed | 0.25–2× | 1× | Multiplies drag panning and WASD/arrow panning. |
+| 🏙 Detail | High / Low | High | **High** draws the detailed building and road models when you're zoomed in, and switches to the simple models when you zoom far out (camera zoom below 0.8). **Low** always uses the simple models, which is faster on slow PCs. |
+
+These are stored in `localStorage` (`lowpoly-city-settings`) along with the other settings. Older saved settings get the defaults.

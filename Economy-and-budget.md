@@ -34,3 +34,16 @@ Tools you can't afford are greyed out. While you hover a placement you can't aff
 - New costs: Avenue $24/tile, bridge +$48/tile, nuclear plant $20,000 (+$1,250/mo), pump station $7,500 (+$400/mo).
 - **Trade** section in the budget: export income and imported coal (see [[Shipping]]).
 - Shops with empty shelves pay half tax. Growth is scaled by [[Zone demand|Zone-demand]].
+
+## PR 5 rebalance
+**Power** is sized so each source runs a typical town at about 85% load. A typical town uses about 0.8–0.9 power per resident once its shops and factories are included.
+
+| Source | Output | People served | Cost | Upkeep |
+|---|---|---|---|---|
+| Wind turbine | 800 × wind | ~400 at average wind (0.5); up to ~800 at full wind; 0 when calm | $1,500 | $60/mo |
+| Coal/oil plant | 2,000 (500 without fuel) | ~2,000 | $4,000 | $250/mo |
+| Nuclear (2×2) | 8,000 | ~8,000 | $20,000 | $1,250/mo |
+
+Checked in the sim: 400 people on one turbine at wind 0.5 run at 85% load (337/396), 2,000 people on one coal plant at 83% (1,664/2,000), and 8,000 people on one nuclear plant at 83% (6,620/8,000).
+
+**Water** pricing was updated after PR 4 raised tower capacity tenfold. The water tower now costs $4,000 + $200/mo (was $1,500 + $80). The pump station keeps the same ratio with a 20% bulk discount, at $16,000 + $850/mo (was $7,500 + $400).

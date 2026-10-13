@@ -13,3 +13,6 @@ Each one is stored as `tile.deco` (0 = none). The renderer gives it a hashed off
 
 ## Building on them
 Decorations never block placement. Building, zoning, roads, lines or pipes clear the decoration automatically for **$3**. Bulldozing a lone tree also costs $3.
+
+## PR 5 smooth rivers
+Water is now a single mesh (`buildWaterMesh`) instead of one square per tile. A smooth **water field** is 1 at the centre of a water tile and 0 at the centre of a dry one, with bilinear interpolation in between. The water surface is a fine grid (4 vertices per tile) built only near water. Wet vertices sit just above the ground and dry ones dip below it, so the ground cuts every shore triangle where the field reaches 0.5. The result is a shoreline that is interpolated and runs diagonally across corners, instead of stepping along tile edges. The sandy banks and riverbed in the ground colours use the same field, and the ground mesh resolution went from 2 to 4 vertices per tile so the banks curve too.
