@@ -13,3 +13,4 @@ Low-Poly City is an isometric city builder that runs in the browser (Vite + Type
 - [[Proposed Additions / New Features|Proposed-Additions---New-Features]]: Parker's ideas list
 
 **Status:** Milestone 1 (grid, camera, placement, utilities, growth, save/load) and Milestone 2 (building variety, terrain, money). Traffic is next.
+- [[Version 2 Features|Version-2-Features]]: media and internet proposal
