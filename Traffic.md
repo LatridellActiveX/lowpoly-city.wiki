@@ -70,3 +70,6 @@ Vehicles that are on the road when you save are **not saved**. When you load, de
 
 ### Traffic signals (PR 5)
 Each junction has two dark poles, on its north-west and south-east corners. Each pole has a mast arm reaching over the road with a signal head for north–south traffic, plus a head mounted on the pole for east–west traffic. A head has a housing, a back plate and three hooded lamps: red, amber and green. Only the active lamp is lit, following `lightState()`, and the other lamps are drawn at about 12% brightness. At night, a small halo in the lamp's colour glows around each lit lamp.
+
+### Stop lines (PR 5)
+Each road or avenue tile next to a junction has a white stop line painted across its approaching lane, just behind the junction's crosswalk. The stop lines are instanced decals whose top sits above the asphalt and the other paint, so nothing z-fights. Cars stop with their front bumper on the line: `STOP_T = 0.455 − CAR_LEN/2 − 0.01`. A car also won't enter a junction unless the lane it will leave by has room (**don't block the box**). This prevents gridlock where turning cars sit inside a junction waiting for a queue that is itself waiting on them.

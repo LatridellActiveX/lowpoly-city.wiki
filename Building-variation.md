@@ -45,3 +45,10 @@ The **low** version is exactly the PR 4 model. The renderer keeps both sets of i
 | Power plant / turbine / water tower | 124 / 48 / 152 | 398 / 248 / 632 |
 | Pump station / nuclear / park | 180 / 356 / 222 | 516 / 900 / 494 |
 | Traffic signal pole (+ 6 lamps) | 24 + 12 | 408 + 6×100 |
+
+## PR 5 medium-density homes (levels 4 and 5)
+Each level has three variants, picked by design index modulo 3, and each is built to the same high and low detail standard as the other homes.
+- **Level 4, rowhouses (40 residents):** three attached three-storey units, each with its own door, steps, shrub, chimney and front railing. Variant 0 has gabled roofs at alternating heights, variant 1 is flat-roofed brick with two-storey bay windows, and variant 2 has gambrel (mansard-style) roofs with dormers.
+- **Level 5, small apartment blocks (70 residents):** five storeys with balconies, roof plant, an entrance canopy and a bike rack. Variant 0 is a slab block, variant 1 is brick with a glass stair core, and variant 2 has a ground-floor shopfront with an awning and a corner tower.
+
+Triangle counts now cover all 25 residential models: 29,922 at high detail and 5,120 at low detail.

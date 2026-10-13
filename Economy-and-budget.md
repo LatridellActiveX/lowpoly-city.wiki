@@ -47,3 +47,5 @@ Tools you can't afford are greyed out. While you hover a placement you can't aff
 Checked in the sim: 400 people on one turbine at wind 0.5 run at 85% load (337/396), 2,000 people on one coal plant at 83% (1,664/2,000), and 8,000 people on one nuclear plant at 83% (6,620/8,000).
 
 **Water** pricing was updated after PR 4 raised tower capacity tenfold. The water tower now costs $4,000 + $200/mo (was $1,500 + $80). The pump station keeps the same ratio with a 20% bulk discount, at $16,000 + $850/mo (was $7,500 + $400).
+
+Taxes, power and water are all per resident (homes pay `TAX_BASE × residents/5 × rate`), so the power targets above still hold with the new 5/10/20/40/70 table. Re-checked: one water tower serves 1,000 people at 72% load (574/800), one turbine serves 400 people at 85%, one coal plant serves 2,000 at 83%, and one nuclear plant serves 8,000 at 83%.

@@ -22,3 +22,14 @@ PR 4 showed commercial demand at −1 in a town of about 120 people with a coupl
 - Empty shelves only count once the population reaches 300, and they can lower demand by at most 0.3. Industry gets a matching extra push from empty shelves.
 
 Residents also only count once their move-in car arrives (see [[Traffic]]).
+
+## PR 5 residents per level and medium density
+Homes now hold **5 / 10 / 20 / 40 / 70** residents at levels 1–5 (`RESIDENTS_AT` in `rules.ts`). Power, water and tax for a home scale with **residents ÷ 5** (`sizeUnits`), so the cost per resident stays the same and demand per capita doesn't change. The RCI maths counts residents directly.
+
+A home can grow to level 4 or 5 only if all of these hold:
+| Level | Population tier | Desirability | R demand |
+|---|---|---|---|
+| 4, rowhouses | Town (2,000) | ≥ 1.2 (a park nearby, no pollution) | > 0 |
+| 5, apartments | City (10,000) | ≥ 1.5 | > 0 |
+
+Saves don't need a migration. Existing level 1–3 homes keep their level, but a level-3 home now holds 20 people instead of 15.
