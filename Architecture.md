@@ -2,6 +2,9 @@
 
 ```
 src/sim/     plain TypeScript: the city as data + rules (no Three.js, no DOM)
+  random.ts      coordinate hashes + value noise (deterministic variety)
+  terrain.ts     ground types + tree/rock scattering
+  economy.ts     every balance number; costs, taxes, upkeep, ledgers
   types.ts       tile shape, tool ids, GRID_SIZE
   grid.ts        World class, (x,z) <-> index helpers
   rules.ts       balance numbers + canPlace/applyTool (single source of truth)
@@ -12,6 +15,8 @@ src/render/  Three.js: reads the sim, never writes it
   camera.ts      orthographic isometric camera (pan/zoom/rotate)
   scene.ts       renderer, lights, terrain slab, tile<->world coords
   models.ts      low-poly models built from primitives, merged with vertex colours
+  buildings.ts   45 zoned building designs + deterministic look picking
+  nature.ts      tree/bush/rock models + ground colours
   instancing.ts  InstancePool: one InstancedMesh per model, rebuilt on change
   cityRenderer.ts tiles -> instances; overlays; blade/marker animation; previews
 src/ui/      DOM + input
