@@ -4,7 +4,7 @@ Saves go to `localStorage["lowpoly-city-save"]` as JSON (`src/sim/save.ts`). The
 
 ```jsonc
 {
-  "version": 2,
+  "version": 3,
   "size": 64,
   "tick": 1234,               // months = tick / 30
   "seed": 482913,             // terrain + building looks
@@ -12,6 +12,8 @@ Saves go to `localStorage["lowpoly-city-save"]` as JSON (`src/sim/save.ts`). The
   "taxRates": { "residential": 0.09, "commercial": 0.09, "industrial": 0.09 },
   "ledger": { ... },          // month in progress
   "lastLedger": { ... },      // last finished month (or null)
+  "wind": 0.62,               // v3: current wind 0..1
+  "windDrift": 0.08,          // v3: random-walk part of the wind
   "tiles": [                  // 4096 tiles, index = z*64 + x
     { "road": false, "powerLine": true, "waterPipe": false,
       "zone": "residential", "structure": "building", "level": 2,
@@ -22,6 +24,8 @@ Saves go to `localStorage["lowpoly-city-save"]` as JSON (`src/sim/save.ts`). The
 
 ## Migrations
 - **v1 → v2** (milestone 1 saves): cash is set to $50,000, taxes get the defaults, a seed is picked, and trees and rocks are scattered **only on completely empty tiles**, so nothing you built moves.
+- **v1/v2 → v3** (PR 3): wind starts at 0.5 with no drift. Ledgers are merged section by section, so the new park upkeep line defaults to $0.
+- Auto street power lines need **no** migration: roads in old saves simply start carrying power when loaded.
 - Each saved tile is merged over a default tile, so fields added later get sensible defaults.
 
 When a later milestone changes the format, it bumps `SAVE_VERSION` and adds a step to `loadWorld`.

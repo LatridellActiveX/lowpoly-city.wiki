@@ -5,14 +5,15 @@ All the balance numbers are in `src/sim/economy.ts`.
 | | Value |
 |---|---|
 | Starting cash | $50,000 |
-| Road / Power line / Pipe | $10 / $5 / $5 per tile |
+| Road (incl. $2 street power poles) / Power line / Pipe | $12 / $5 / $5 per tile |
+| Park | $150, upkeep $10/month |
 | Zone: Homes / Shops / Industry | $20 / $25 / $30 per tile |
 | Power plant / Wind turbine / Water tower | $4,000 / $600 / $1,500 |
 | Clearing a tree, bush or rock | $3 |
 | Bulldoze refund | 25% of what was removed |
 | Monthly upkeep | plant $250 · turbine $30 · tower $80 |
 | Month length | 30 ticks (15 s at 1×) |
-| Tax base per level (at 100%) | homes $300 · shops $450 · industry $600 |
+| Tax base per level (at 100%) | homes $200 · shops $300 · industry $400 (cut by a third in PR 3; PR 2's numbers were too generous) |
 | Tax rate | 0–20% per zone, default 9% |
 
 **Monthly tax** = base × level × occupancy × rate. Occupancy is 1 if the building has road, power and water, and 0 if not. At 9%, a level-1 house pays $27 a month and a level-3 factory pays $162.

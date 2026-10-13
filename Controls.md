@@ -21,3 +21,9 @@ Green tiles are valid and red tiles are blocked. Zones can be repainted over a d
 
 ## Saving
 Save, Load and New are in the top right. The game also autosaves every 20 seconds and when you close or hide the tab.
+
+## PR 3 changes
+- **Desktop only.** Touch controls and the phone layout are gone. Windows narrower than 900 px, or touch-only devices, show a "Play on a computer" notice.
+- **K** selects the Park tool. The top bar adds ☁️ Pollution (overlay) and 📈 Graphs.
+- Hovering with a tool shows a cost tooltip. Hovering a building with Inspect explains its warning icon.
+- Pipes are only visible with the Pipe tool or the Water overlay.
