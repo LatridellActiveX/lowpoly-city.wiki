@@ -4,7 +4,7 @@ Open the **☰ menu** at the top-left and choose **⚙️ Settings**. Changes ap
 
 | Setting | Default | What it does |
 |---|---|---|
-| Max cars | 150 (0–300) | cap on cars on the map at once |
+| Max cars | 75 (0–300; was 150 before PR 5) | cap on cars on the map at once |
 | Max trucks | 40 (0–80) | cap on delivery, fuel, import and export trucks |
 | Sim update rate | 1 tick/s | 0.5, 1 or 2 ticks per second at 1×. Higher means growth and months go faster. It does **not** change the day length |
 | Day/night cycle | on | off pins the sky at noon |

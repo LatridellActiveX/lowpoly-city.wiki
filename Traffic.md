@@ -5,7 +5,7 @@ Code: `src/sim/traffic.ts` (simulation), `src/render/vehicles.ts` (models and la
 ## Trips
 Vehicles live for one trip and are removed when they arrive. They aren't saved.
 - **Move-ins:** when a home finishes a construction stage, a car drives in from the **highway connection** at the map edge.
-- **Commuters:** the city aims for about one car per 6 residents on the road, capped by *Settings → Max cars* (default 150). Up to 3 trips start per tick, between a random home and a workplace in either direction, and about 15% go to or from the edge.
+- **Commuters:** the city aims for about one car per **12** residents on the road (6 before PR 5, so half as many cars), capped by *Settings → Max cars* (default **75**). The rush-hour curve below is unchanged. Up to 3 trips start per tick, between a random home and a workplace in either direction, and about 15% go to or from the edge.
 - **Trucks:** these come from the goods system (see [[Shipping]]). They're capped by *Max trucks* (default 40).
 
 Random picks are hashed from (tick, slot, city seed), so a city behaves the same way every time.
