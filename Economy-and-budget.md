@@ -29,3 +29,8 @@ All the balance numbers are in `src/sim/economy.ts`.
 - Tax sliders, plus each zone's growth speed
 
 Tools you can't afford are greyed out. While you hover a placement you can't afford, the cursor shows "not allowed", the preview turns red, and the hint line shows the price.
+
+## PR 4 changes
+- New costs: Avenue $24/tile, bridge +$48/tile, nuclear plant $20,000 (+$1,250/mo), pump station $7,500 (+$400/mo).
+- **Trade** section in the budget: export income and imported coal (see [[Shipping]]).
+- Shops with empty shelves pay half tax. Growth is scaled by [[Zone demand|Zone-demand]].

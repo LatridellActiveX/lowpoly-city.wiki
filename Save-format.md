@@ -29,3 +29,8 @@ Saves go to `localStorage["lowpoly-city-save"]` as JSON (`src/sim/save.ts`). The
 - Each saved tile is merged over a default tile, so fields added later get sensible defaults.
 
 When a later milestone changes the format, it bumps `SAVE_VERSION` and adds a step to `loadWorld`.
+
+## v4 (PR 4)
+New tile fields are `water`, `edge`, `roadType`, `construct`, `stock` and `part`. New world fields are `clock` and `tier`.
+
+**Migrating v1–v3:** a river or lake is generated **only on empty tiles**, the highway stub is laid at the first free edge spot, and existing power plants get a full fuel bunker. Settings are stored separately (see [[Settings]]). Vehicles, deliveries in flight, resource patches and demand are not saved.

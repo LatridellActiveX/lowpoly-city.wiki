@@ -4,7 +4,7 @@ Power and water follow the same rules.
 
 | | Power | Water |
 |---|---|---|
-| Sources | Power Plant (120), Wind Turbine (15 × wind, see [[Wind]]) | Water Tower (80), **needs power to pump** |
+| Sources | Power Plant (120), Wind Turbine (15 × wind, see [[Wind]]) | Water Tower (**800** since PR 4, enough for about 1,000 people at about 72% load; a check measured 578 of 800 used), Pump Station (4,000, from the City tier); both **need power to pump** |
 | Conduits | **Roads** (automatic street lines) and power lines | Pipes |
 | Consumers | zoned buildings, water towers (4 each) | zoned buildings |
 
@@ -37,3 +37,11 @@ Each network sums its capacity and its consumers' demand. Supply is handed out n
 
 ## Overlays
 **⚡ Power** and **💧 Water** colour every tile a network reaches: yellow or blue where it's served, red where it's connected but in outage.
+
+## PR 4 changes
+- **Nuclear plant:** 600 power on a 2×2 footprint, no fuel and no pollution. **Coal plants** need fuel delivered by truck and drop to 30 power when they run out (see [[Shipping]]).
+- **Pumps first:** during a power shortage, water towers and pump stations get power before other buildings, so a small brown-out can't shut off the whole city's water.
+- **Poles every other tile:** a pole stands on every second tile of a straight run, and always at junctions, corners and ends. Wires span the gap. Drop wires connect to the pole serving the street and land on the building's **roof corner** nearest the pole. That point is worked out from the building's size, so it moves when the building upgrades.
+- **Pipes into towers:** a pipe next to a water tower or pump station draws a short stub into its base. In the simulation they were already connected.
+- **Missing-utility icons (fix):** these are now drawn as vector shapes on a canvas instead of emoji fonts, which some browsers rendered blank. They're bigger and always drawn on top. They now also appear on **empty lots and construction sites** that have a road, not just on finished buildings. Hovering with Inspect explains the cause: *"No water — not near a pipe"* or *"No power — demand exceeds supply"*.
+- The flat light circles PR 3 drew on the road under street lamps are **removed**. Lamps now have a soft halo around the bulb at night.

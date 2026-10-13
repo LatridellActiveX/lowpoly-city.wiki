@@ -27,3 +27,10 @@ Save, Load and New are in the top right. The game also autosaves every 20 second
 - **K** selects the Park tool. The top bar adds ☁️ Pollution (overlay) and 📈 Graphs.
 - Hovering with a tool shows a cost tooltip. Hovering a building with Inspect explains its warning icon.
 - Pipes are only visible with the Pipe tool or the Water overlay.
+
+## PR 4
+- **Middle mouse drag: orbit.** Left and right turn the view around the point you're looking at (free yaw, not just 90° steps). Up and down tilt it between about 22° and 65°. The browser's middle-click autoscroll is blocked on the map. Picking, the cost preview, drag-zoning and the floating icons all work at any angle, because picking is a ray against the ground plane and icons face the camera.
+- Right drag still pans and the wheel still zooms. Q and E still rotate in 90° steps (added on top of any free orbit).
+- New hotkeys: **V** Avenue, **U** Nuclear plant, **J** Pump station.
+- **☰** at the top-left opens the menu with [[Settings]] and the [[Game log|Game-log]].
+- Hovering the R, C and I bars at the bottom-left explains the demand (see [[Zone demand|Zone-demand]]).
