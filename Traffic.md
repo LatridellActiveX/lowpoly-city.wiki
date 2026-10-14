@@ -81,3 +81,8 @@ A signalled junction gets **one pole per approach**: 3 at a T-junction, 4 at a c
 - **Smart traffic lights:** they count the cars queued on each approach and give green to the longest queue. Green lasts at least 5 s and at most 30 s, and stays on while cars keep arriving. No waiting approach goes more than 20 s without a green. Amber (1 s) and all-red (0.8 s) clearance are kept. This works at T and 4-way junctions. In the stress test, average red-light wait fell from 27.5 s to 6.8 s and 40 % more cars got through, with a slightly higher give-up rate (1.8 % vs 0.5 %).
 - **Avenue upgrade:** drag the Avenue tool over a street to convert it in place. You pay only the difference ($12 per tile). Bridges upgrade with no extra bridge charge.
 - **Parking:** cars park in real spaces at homes, shops and public lots. See [[Construction]] and the Parking overlay.
+
+## V1.5b: right-on-red fixes
+* **Clear exit lane:** a car turning right on red now needs its exit lane completely clear, with no car in the first 90% of it. Before, a lane that was merely moving was enough, which pushed extra cars into congested streets.
+* **Corner only:** while a right-on-red car is in the junction, green traffic yields to it only if both cars are leaving by the same exit. It used to block every green car.
+* **Result:** the v15 stress test over 14 runs went from about 7% fewer completed trips with right-on-red to 5% more (3,805 trips without right-on-red, 4,000 with). The throughput check in the test is back.

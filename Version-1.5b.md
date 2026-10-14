@@ -75,3 +75,57 @@ These three templates are added at the **end** of `TEMPLATES`, so older template
 * The new windows use the lit glass colour, so they glow at night.
 * The low Detail setting keeps only the windows and drops the other extras.
 * Triangle counts for all residential models: high detail 68k → 107k, low detail 12.8k → 28.5k. Instancing is unchanged (still one geometry per design and level).
+
+## Stage F: police and health care (`sim/safety.ts`)
+* **Crime:**
+  * No crime until the city first reaches 500 people.
+  * After that, an occupied tile's crime is (residents + ½ × jobs) / 40, scaled from 0.35 up to 1 as the city grows to 6,000. Police coverage removes up to 85% of it.
+  * Crime lowers land value (−0.35 × crime) and building health (× (1 − 0.35 × crime)).
+* **Health care:** clinic or hospital coverage raises land value (+0.25 × coverage) and building health (+0.12 × coverage).
+* **Buildings:**
+
+  | Building | Unlocks at | Radius | Vehicles |
+  |---|---|---|---|
+  | Police station | 1,000 | 10 | 2 patrol cars |
+  | Clinic | 2,500 | 8 | 1 ambulance |
+  | Hospital (2×2) | 2,500 | 18 | 3 ambulances |
+
+* **Vehicles:**
+  * Patrol cars are white with a light bar and go to the covered tile with the most crime.
+  * Ambulances are white with a red stripe and drive to homes.
+* **Overlays and Inspect:**
+  * The 🚓 Crime overlay shades crime from yellow to red, with police coverage in blue. The 🩺 Health care overlay shows clinic and hospital coverage.
+  * Inspect shows crime on a tile and how many of a station's vehicles are out.
+
+## Stage G: education and workforce
+* **Schools:**
+
+  | School | Unlocks at | Radius | Education level |
+  |---|---|---|---|
+  | Elementary | from the start | 9 | 1 |
+  | High school | 1,000 | 14 | 2 |
+  | College (2×2) | 2,500 | 24 | 3 |
+
+* **Home levels:** without schools, homes still grow but more slowly. Without elementary coverage, growth to L4–L5 takes ×1.4 as long. Without high-school coverage, growth to L6–L7 takes ×1.6 (`growth.ts eduSlow`).
+* **Workforce:**
+  * Workers on tiles with elementary coverage are **educated**.
+  * Every city gets a baseline: 25% of its workers count as educated even without schools.
+  * Shops need 50% of their staff educated and offices need 90%. Industry mostly hires uneducated workers.
+  * When educated workers fall short, commercial demand drops by up to 0.45. The tooltip then says "Not enough educated workers … build schools".
+* **Where it shows:** the C and I demand tooltips show the educated / uneducated split. Inspect shows whether a home's workers are educated and, on commercial or industrial tiles, the city-wide workforce.
+* **🎓 Education overlay:** colours tiles by education level 1–3.
+
+## Stage H: offices (Commercial ▸ Office)
+* **The zone:** a new zone code `ComOffice` (11), shown in teal.
+* **Buildings:** six types with their own models (`render/officeModels.ts`):
+  * law firm
+  * cable company
+  * internet company
+  * large data center (8×8)
+  * cell tower
+  * radio station with a satellite dish and a guyed mast
+* **Growth and jobs:**
+  * Offices grow on the **average of commercial and industrial demand**.
+  * Their jobs count half as shop jobs and half as industrial jobs, so they ease both demands.
+  * They need 90% educated workers.
+* **Saves:** older saves are unaffected because the new templates are added last.
