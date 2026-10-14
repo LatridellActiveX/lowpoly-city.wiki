@@ -53,8 +53,8 @@ These three templates are added at the **end** of `TEMPLATES`, so older template
 
 ## Stage E: garbage
 * **How garbage builds up:**
-  * Once the city has more than 800 people (`GARBAGE_START`), every occupied building tile collects garbage at `GARBAGE_RATE` per resident or job each tick, up to `G_MAX` (60).
-  * At `G_WARN` (30) or above, a warning icon appears.
+  * Once the city has more than 800 people (`GARBAGE_START`), every occupied building tile collects garbage at `GARBAGE_RATE` (0.005, halved after playtesting) per resident or job each tick, up to `G_MAX` (60).
+  * At `G_WARN` (42) or above, a warning icon appears. Before 1,000 people (when the dump unlocks) the garbage penalties are only 30% as strong.
   * Garbage lowers land value (`LV_GARBAGE`) and health (cleanliness in `redevelop.ts`).
 * **The dump:**
   * The **Garbage dump** (Services tab, unlocks at 1,000 people) costs $6,000 plus $300 a month.
