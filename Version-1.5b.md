@@ -129,3 +129,23 @@ These three templates are added at the **end** of `TEMPLATES`, so older template
   * Their jobs count half as shop jobs and half as industrial jobs, so they ease both demands.
   * They need 90% educated workers.
 * **Saves:** older saves are unaffected because the new templates are added last.
+
+## Large water tower (V1.5b)
+A 1-tile, tall spheroid tower (fluted column, catwalks, painted band, aviation light). It sits in the Water menu between the Water Tower and the Pump Station.
+
+| Source | Water | Cost | Upkeep/mo | Unlock |
+|---|---|---|---|---|
+| Water Tower | 800 | as before | 200 | start |
+| **Large Water Tower** | **3,200** (4×) | **$12,000** | **600** | **5,000 people** |
+| Pump Station | 4,000 | $16,000 | 850 | City tier |
+
+The tiers stay in order. In the save it is a `waterTower` structure with `kind = 1`, so old saves load unchanged. Tests are in `tools/v15b.test.ts` (output, unlock, cost order, save round-trip).
+
+## Demand-driven densification (V1.5b)
+When **residential demand stays above 0.5 for 2+ months**, the monthly redevelopment pass rebuilds healthy homes (health ≥ 40%) **one density step up**: low → medium, or medium → high. It does this whatever density was painted.
+- **Zoning follows:** residential cells on the host tile and its 8 neighbours are upgraded to the new density, if they are free or belong to that home. Other lots are never touched.
+- **Frequency:** `1 + floor((demand − 0.5) × 6)` lots per month, at most 4. At 0.55 that is 1 a month; at 0.95, 3.
+- **Unlocks:** medium needs 1,000 people (or tier 2). High needs a growable density-2 template (tier 3). If nothing denser fits, the zoning change is reverted.
+- **Construction:** the new building is a normal construction site, so Construction Yard crews build it.
+- **Shown to the player:** an event says "🏙 Densifying …", and Inspect shows "🏙 Densified (low → medium)". The tag is saved.
+- **Tuning:** `DENSIFY_*` in `src/sim/redevelop.ts`. Tests are in `tools/v15b.test.ts`.

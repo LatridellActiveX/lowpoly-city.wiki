@@ -4,7 +4,7 @@ Power and water follow the same rules.
 
 | | Power | Water |
 |---|---|---|
-| Sources | Power Plant (120), Wind Turbine (15 × wind, see [[Wind]]) | Water Tower (**800** since PR 4, enough for about 1,000 people at about 72% load; a check measured 578 of 800 used), Pump Station (4,000, from the City tier); both **need power to pump** |
+| Sources | Power Plant (120), Wind Turbine (15 × wind, see [[Wind]]) | Water Tower (**800** since PR 4, enough for about 1,000 people at about 72% load; a check measured 578 of 800 used), Large Water Tower (**3,200**, V1.5b: about 4,000 people, unlocks at 5,000 people, $12,000 + $600/month, 1 tile, hotkey Z), Pump Station (4,000, from the City tier); both **need power to pump** |
 | Conduits | **Roads** (automatic street lines) and power lines | Pipes |
 | Consumers | zoned buildings, water towers (4 each) | zoned buildings |
 

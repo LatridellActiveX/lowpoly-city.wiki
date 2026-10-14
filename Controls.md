@@ -39,7 +39,7 @@ Save, Load and New are in the top right. The game also autosaves every 20 second
 - **Grouped toolbar.** Roads, Power and Water each have a single toolbar button. Clicking it opens a menu that lists every tool in the group with its icon, price, hotkey and a 🔒 badge showing the population needed to unlock it. Clicking the button also selects the last tool you used from that group, and the button shows that tool's icon.
   - 🛣️ **Roads:** 1 Road · 2 Avenue · 3 Bridge. Bridges are built automatically when a road crosses water, so choosing Bridge selects the Road tool.
   - ⚡ **Power:** 1 Power Line · 2 Coal/Oil Plant · 3 Wind · 4 Nuclear
-  - 💧 **Water:** 1 Pipe · 2 Water Tower · 3 Pump Station
+  - 💧 **Water:** 1 Pipe · 2 Water Tower · 3 Large Water Tower (V1.5b) · 4 Pump Station
 - **Number keys inside a menu:** while a group menu is open, 1–4 pick from that menu. When no menu is open, 1, 2 and 3 still select Homes, Shops and Industry. Esc or clicking elsewhere closes the menu.
 - The letter hotkeys still work (R, V, L, P, N, U, O, T, J).
 - **Camera:** the middle-drag orbit is now half as sensitive as in PR 4. ☰ → Settings has **Camera rotation speed** and **Camera pan speed** sliders (0.25×–2×, default 1×). Changes apply immediately and are saved.
