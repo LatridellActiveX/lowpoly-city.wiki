@@ -37,3 +37,13 @@ New tile fields are `water`, `edge`, `roadType`, `construct`, `stock` and `part`
 
 ## v5 (PR 5)
 New tile fields: `kind` (0 factory, 1 farm, 2 food plant), `farm` (field owner + 1, or negative for fallow), `input` (food plant hopper) and `crew` (construction crew on site). New world fields: `windDir` and `windDirVel`. Migrating from v4: missing tile fields get their defaults, sites that were already under construction get `crew = true`, and the wind heading is seeded.
+
+
+## v7 (Version 1.5)
+- Each public parking lot gains `garage` (a multi-storey garage or a surface lot), `decks` (3–5) and `grown` (whether shop parking demand grew it rather than the player placing it).
+  - When v6 saves load, size-4 lots become 3-deck garages with 40 spaces.
+  - Size-2 lots stay surface lots with 4 spaces.
+- The ledger gains `trade.parking` for garage fees.
+- Oil power plants are `powerPlant` tiles with `kind = 1`. Older plants have `kind = 0` and load as coal.
+- Mixed-use zoning uses zone code 10.
+- `/version.json` also carries `simCompat`. A different number means old saves can't continue (see [[Version 1.5|Version-1.5]]).

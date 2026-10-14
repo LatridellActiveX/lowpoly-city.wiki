@@ -21,4 +21,5 @@
 - [[Game log|Game-log]]
 - [[Save format]]
 - [[Proposed Additions / New Features|Proposed-Additions---New-Features]]
+- [[Version 1.5|Version-1.5]]
 - [[Version 2 Features|Version-2-Features]]

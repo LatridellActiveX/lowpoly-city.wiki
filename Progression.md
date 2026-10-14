@@ -28,3 +28,10 @@ PR 5: the Resources view, farms, food plants and the Construction Yard are avail
 
 ## PR 6: farms are no longer an unlock
 The Farm and Food Plant tools are gone. Both now grow on industrial zoning from the start, driven by food demand ([[Shipping]]). The Industry menu holds **Industry** zoning and the **Construction Yard**.
+
+
+## Version 1.5 changes
+- **1,000 people**: level-3 houses grow into medium density on their own.
+- **Town (2,000 people)**: the oil power plant (8,000 power) and level-6 homes unlock.
+- **5,000 people**: level-7 homes unlock.
+- **City (10,000 people)**: nuclear power now makes 32,000.
