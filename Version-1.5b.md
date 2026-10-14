@@ -50,3 +50,16 @@ These three templates are added at the **end** of `TEMPLATES`, so older template
   * **Right-on-red test:**
     * It now sums 6 warm-up samples.
     * It compares total red-light wait instead of wait per trip. In the rebalanced test city, right-on-red completes fewer trips in the 120 s window, which is logged as `NUMBERS ror throughput` for follow-up.
+
+## Stage E: garbage
+* **How garbage builds up:**
+  * Once the city has more than 800 people (`GARBAGE_START`), every occupied building tile collects garbage at `GARBAGE_RATE` per resident or job each tick, up to `G_MAX` (60).
+  * At `G_WARN` (30) or above, a warning icon appears.
+  * Garbage lowers land value (`LV_GARBAGE`) and health (cleanliness in `redevelop.ts`).
+* **The dump:**
+  * The **Garbage dump** (Services tab, unlocks at 1,000 people) costs $6,000 plus $300 a month.
+  * It needs road access and sends up to 6 green trucks to the dirtiest tiles within a radius of 16.
+  * Each truck collects from the 3×3 tiles around its stop and drives back.
+* **Overlay and Inspect:** the Garbage overlay tints tiles by garbage level. Inspect shows a tile's garbage and the dump's trip and collection stats.
+* **Saves:** older saves load with garbage at 0 because `emptyTile` merges in the default.
+* **Tests:** `npm run test:v15b` (stage E section).
