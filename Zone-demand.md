@@ -36,3 +36,8 @@ Saves don't need a migration. Existing level 1–3 homes keep their level, but a
 
 ## PR 6: what new industry turns into
 The Industry demand tooltip and the Inspect panel on an industrial lot say what will grow next. For example, "Food demand: 12 farm levels wanted, 4 built — new industry favours farms", or "Food supply is keeping up — new industry favours factories". See [[Shipping]].
+
+## V1.5b residential rebalance
+* Empty residential zoning lowers R demand once it exceeds a buffer.
+* Homes without enough jobs raise I demand strongly and C demand a little.
+* Details are on the [[Version 1.5b|Version-1.5b]] page.
