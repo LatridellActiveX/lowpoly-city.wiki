@@ -63,9 +63,79 @@ Version 1.5 is built on the `version-1.5` branch (no PR yet). This page lists wh
 - Extra props around industry.
 - Both textures use fixed seeds, so they look the same on every reload and for every player.
 
-## Not in 1.5 yet
-- 2×2 roundabouts
-- True four-lane avenues
-- Industry that matches its resource patch, and longer goods chains
-- Per-building profit, land value and separate tax rates for each zone
-- Health-based redevelopment
+## Roundabouts
+- **Roads ▸ Roundabout** (key **H**), available from the start. It is a 2×2 block, $65 per tile ($260 in total). Click its top-left tile.
+- It can go on empty land or over existing streets, so a crossroads can become a roundabout. It cannot go on water.
+- Traffic goes round anticlockwise. Cars entering give way to cars already on the ring, and there are no signals.
+- Roads, power poles and water mains join up on all four sides.
+- The island in the middle has a lawn, a flower bed and a tree.
+- If you bulldoze one tile, the other three turn back into normal streets.
+- **Not included:** a two-lane ring on avenues. The ring is one lane, which keeps the 2×2 footprint and the cell grid unchanged.
+
+## Four-lane avenues
+- Avenues now have two lanes in each direction, all on the same tile, so maps, cells and saves are unchanged.
+- Kerb lanes sit at 0.30 tiles from the centre line and inner lanes at 0.13.
+- **Choosing a lane:** within two tiles of a junction, a car moves to the kerb lane to turn right and to the inner lane to turn left.
+- **Lane changes (MOBIL):** cars change lane to overtake slower traffic. A change needs a gap of 0.45 behind and 0.3 ahead, and a car must wait 2.5 s between changes. The car slides across smoothly.
+- **Unlock:** avenues unlock at **250 people** (peak population). You no longer need to reach the Village tier.
+- The avenue upgrade tool works the same as before.
+
+## Resource industries and goods chains
+- **Industry on a resource patch** becomes the matching business from the start:
+  - logging camp (logs)
+  - oil rig (crude oil)
+  - quarry (stone)
+  - farm (food)
+- **Other factories** pick a recipe based on what the city produces:
+
+| Business | Takes in | Makes |
+|---|---|---|
+| Lumber mill | logs | lumber |
+| Refinery | crude oil | fuel and plastics, alternating loads |
+| Materials plant | lumber or stone | building materials |
+| Furniture factory | lumber | furniture |
+| Electronics plant | plastics, plus imported chips | electronics |
+| Food plant | food | packaged food |
+
+- **Where the goods go:**
+  - Raw loads go to the nearest business that uses them.
+  - Shops sell **finished** goods. Each shop is one of: general store, grocer, hardware (building materials), furniture, electronics, or gas station.
+  - Building materials go to Construction Yards, and construction sites use them up.
+  - Anything left over is exported.
+- **Imports:** a business or shop with no local supplier imports what it needs at **1.5× the export price**. That cost counts against its profit. Imported building materials are paid by the city and appear in the budget as "Imported materials".
+- In Inspect, an industrial building shows its role, what it makes, what it needs and how full its input store is.
+
+## Economy: profit, land value and property tax
+- **Land value** is worked out for every tile, on a scale of 0 to 3:
+  - **Raises it:** being close to a road (more next to an avenue), power and water, nearby parks, nearby shops.
+  - **Lowers it:** pollution and noise. Noise comes from avenues, rings, industry and power plants.
+  - See it with the **💎 Land value** overlay.
+- **Property tax:** each operating building pays 25 × land value × size × the property rate. The rate has its own slider in the budget panel (default 5%, maximum 15%) and also affects growth slightly. The separate R/C/I tax rates are unchanged.
+- **Profit:** every shop and industrial building has a monthly profit:
+  - profit = sales − inputs − wages − taxes
+  - It is based on the goods it moved that month.
+  - Wages are $4 per job.
+  - Imports cost more.
+- **Where to see it:**
+  - **Inspect** shows land value, noise, property tax and last month's profit breakdown.
+  - **Budget panel** shows a property-tax row, and a "Businesses" summary with the average profit and how many are losing money.
+- Saves keep `propertyRate`. Profits rebuild after one month.
+
+## Redevelopment
+- **Building health** (0–1) is checked every month:
+  - **Shops:** profit margin and whether the shelves have stock.
+  - **Industry:** whether it has inputs, buyers and workers, plus its margin.
+  - **Homes:** occupancy and desirability.
+  - **All buildings:** land value, pollution, and access (road, power and water, with parking and traffic problems lowering it).
+- **When it happens:** health below 30% for **3 months in a row**, or very negative demand for that zone (below −0.6) while health is under 60%.
+- **What happens:**
+  - The building is demolished and a **different** building of the same zone becomes a construction site, and crews come to build it.
+  - Positive demand favours a bigger building, negative demand a smaller one.
+  - At most **3** redevelopments are under construction at once.
+- **Shops and garages:**
+  - A struggling shop in an area that is short of parking can become a grown garage.
+  - A grown garage that has been nearly empty (under 20% full) for 3 months, while shops are in demand, is torn down so a shop can grow there.
+- Inspect shows each building's health and how long it has been struggling.
+
+## Tests
+`npm run test:v15` has checks for every stage, including lane changes, use of both lanes, ring direction and flow, chains, profit, land value and property tax, and health and redevelopment. The actuated-signals check in `test:cells` now adds up four seeded towns, because with more trucks on the road a single seed varied too much.

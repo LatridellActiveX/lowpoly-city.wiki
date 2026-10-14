@@ -5,7 +5,7 @@ Code: `src/sim/progression.ts`. `world.tier` stores the **highest** tier reached
 | Tier | Population | Unlocks |
 |---|---|---|
 | Hamlet | 0 | roads, zones, coal plant, wind, water tower, pipes, parks |
-| Village | 500 | 🛤️ Avenue (medium-density road) |
+| Village | 500 | 🛤️ Avenue, if not already open (V1.5: avenues unlock at 250 people) |
 | Town | 2,000 | 🗺 Resources view, and factories on patches make raw goods |
 | City | 10,000 | ☢️ Nuclear plant (2×2), ⛲ pump station, +25% export prices |
 | Metropolis | 20,000 | 10% cheaper upkeep on all utilities |
