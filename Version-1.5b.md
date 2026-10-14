@@ -149,3 +149,52 @@ When **residential demand stays above 0.5 for 2+ months**, the monthly redevelop
 - **Construction:** the new building is a normal construction site, so Construction Yard crews build it.
 - **Shown to the player:** an event says "🏙 Densifying …", and Inspect shows "🏙 Densified (low → medium)". The tag is saved.
 - **Tuning:** `DENSIFY_*` in `src/sim/redevelop.ts`. Tests are in `tools/v15b.test.ts`.
+
+## Stage B: coal plant, industry revamp, industrial growth, trucks (V1.5b)
+- **2×2 coal plant.** The detailed model is in `render/coalModel.ts`:
+  - a brick boiler house with string courses and windows that light up at night
+  - two red-and-white banded smokestacks with aviation lights; the smoke comes from both stack tops
+  - a turbine hall with a ridge roof, a fenced transformer yard and a pipe rack
+  - two cooling towers with vapour rims
+  - a coal yard with three piles, an inclined conveyor, a truck unloading bay and a rail siding with hopper wagons
+  - catwalks around the boiler house
+  - a low-Detail variant that drops the small parts
+
+  The build tool places it as 2×2. A single-tile placement from scripts or the old API still builds a legacy 1×1 plant. Bulldozing any tile removes all four.
+
+  **Save v8 migration:** an old 1×1 coal plant expands right and down when those 3 tiles are free; otherwise it stays a legacy 1×1 plant with the same output.
+- **Textured industry.** `render/textures.ts` builds a seeded 512×256 canvas atlas with 8 surfaces: plain, corrugated metal, brick, concrete, rust, hazard stripes, roof membrane with vent caps, and glass.
+  - `autoSkin` maps each triangle of a merged model to a surface by its vertex colour. Zone designs pick a wall surface per design.
+  - This covers every industrial model: zone designs, resource and processor roles, food plants, farms, the coal plant and the new types.
+  - It is still one material and one instanced draw per model, so performance does not change.
+  - The high-detail revamp adds hazard kerbs with bollards, a rooftop HVAC row, company signs, rust streaks and downpipes.
+- **Industrial growth:**
+  - Factories go up to **L5** (16/24/32/42/54 jobs), with an annex wing at L4 and a second plant block and stack at L5. Output scales with level.
+  - Industry merges about **1.5× more often**: the merge wait is MERGE_TICKS/1.5 and it is checked every 7 ticks instead of every 10.
+  - Industry also redevelops after **2** struggling months instead of 3.
+- **Six new industry types**, appended to `footprints.ts`, each with its own textured model:
+
+  | Type | Footprint | Max level | Tier |
+  |---|---|---|---|
+  | Warehouse / distribution centre | 8×6 | L5 | 1 |
+  | Chemical plant | 6×8 | L5 | 2 |
+  | Steel mill | 8×8 | L5 | 2 |
+  | Textile mill | 6×6 | L4 | 1 |
+  | Bottling plant | 6×6 | L4 | 1 |
+  | Assembly plant | 8×8 | L5 | 2 |
+
+  They grow on industrial zoning like factories, and their garage allowances cover the parking for a full L5 workforce.
+- **Trucks** (`sim/truckBodies.ts`): **tankers** carry oil, fuel, plastics and chemicals (fuel tankers are red). **Dump trucks** carry stone and coal. Everything else uses the cargo box.
+
+## Stage C: Shipping Depot (V1.5b)
+The **Shipping Depot** is a 2×2 industrial building in the Industry menu (hotkey F). It costs $15,000 + $500/month and unlocks at 2,000 people. Internally it is a `service` structure with kind `Svc.Depot` (7), so saving, bulldozing, upkeep and coverage all reuse the services code.
+- **Catchment:** every tile within 20 tiles of the depot (Chebyshev distance from the 2×2 centre). If catchments overlap, the nearest depot wins.
+- **Exports:** factories in the catchment truck their surplus to the depot (purpose `export via depot: …`). They ship once they hold **24** units, instead of waiting until they are nearly full. The depot's consolidated freight pays **+15%** (`DEPOT_BONUS`).
+- **Imports:** shops, processors and yards in the catchment get their imports from the depot, not the highway edge. Trips are shorter, so there is less highway traffic.
+- **Model:**
+  - a cross-dock warehouse with 7 dock doors
+  - stacked shipping containers under a rail-mounted gantry crane
+  - a reach stacker, a gate house with a barrier, light masts and a sign
+- **📦 Shipping overlay:** shows the catchment in teal (businesses inside it bright) and the depot in gold.
+- **Inspect:** the depot shows the loads it has handled and how many businesses are in its catchment. A business shows "📦 Ships via the depot at x, z".
+- **Code and tests:** `goods.ts` (`depotOf`, `depotRoad`, `DEPOT_*`) and `services.ts`. Tests are in `tools/v15b.test.ts`.
