@@ -198,3 +198,32 @@ The **Shipping Depot** is a 2×2 industrial building in the Industry menu (hotke
 - **📦 Shipping overlay:** shows the catchment in teal (businesses inside it bright) and the depot in gold.
 - **Inspect:** the depot shows the loads it has handled and how many businesses are in its catchment. A business shows "📦 Ships via the depot at x, z".
 - **Code and tests:** `goods.ts` (`depotOf`, `depotRoad`, `DEPOT_*`) and `services.ts`. Tests are in `tools/v15b.test.ts`.
+
+## Stage D: bigger map (skipped, with reason)
+A 128- or 192-tile map with purchasable regions was **not attempted in V1.5b**:
+- **The size is hard-coded.** `GRID_SIZE = 64` and literal 64/256 values appear in 18 source files, including sim, render, the save format and the UI. The cell layer is `CELL_GRID = 256`, with typed arrays saved as base64.
+- **Per-tick cost would jump.** Many systems loop over the whole grid every tick: networks, coverage, environment, goods, roles, garbage and safety. At 192 that is 9× the tiles, which would break "keep usage reasonable" without a chunked or dirty-region rewrite.
+- **The renderer would need culling.** It rebuilds instanced pools from all tiles on every version change. A bigger map needs chunked pools, LOD rings and frustum culling first.
+- **Old saves would need careful migration.** Recentring them into the middle region touches every stored index: tile indices, lot hosts, cells, parking, farms, roles and vehicles.
+
+Doing this safely is a separate milestone: chunked grid, region purchase UI and save v9 migration. It is listed for Version 2.
+
+## Rebalance pass (V1.5b)
+`npm run balance` (`tools/balance.ts`) grows the standard grid town for 8,000 ticks, adding services as they unlock, and prints a table every 1,000 ticks. Results after all V1.5b changes:
+
+| tick | pop | cash / 1k ticks | R | C | I | jobs | workers | health | garbage | crime |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1000 | 1370 | +130k | 0.43 | 0.16 | 0.34 | 837 | 1370 | 0.78 | 3.8 | 0.13 |
+| 2000 | 1930 | +368k | 0.16 | 0.30 | 0.51 | 995 | 1930 | 0.78 | 7.7 | 0.16 |
+| 8000 | 1930 | +398k | 0.16 | 0.30 | 0.52 | 995 | 1930 | 0.76 | 23.2 | 0.16 |
+
+What the numbers show:
+- **Demand** stays positive and balanced (no zone pinned at ±1).
+- **Building health** holds around 0.77, and nothing enters a redevelopment loop.
+- **Garbage** stays under the warning level (42) once the dump arrives.
+- **Crime** is low with a police station.
+- **Population** plateaus only because the probe's zoned land is full.
+
+**No constants were changed.** The earlier per-stage tunes (garbage ×0.5, LV_CRIME 0.35, the residential demand weights, the RoR fix) already put the metrics in range.
+
+**Open note:** the economy runs a comfortable surplus, about $12k a month at 1,900 people (30 ticks = 1 month). If Parker wants it harder, the next knob is service upkeep or the export price.
