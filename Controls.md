@@ -44,3 +44,6 @@ Save, Load and New are in the top right. The game also autosaves every 20 second
 - The letter hotkeys still work (R, V, L, P, N, U, O, T, J).
 - **Camera:** the middle-drag orbit is now half as sensitive as in PR 4. ☰ → Settings has **Camera rotation speed** and **Camera pan speed** sliders (0.25×–2×, default 1×). Changes apply immediately and are saved.
 - On screens narrower than 1500 px, the top bar shows icons only for the overlay, Budget and Graphs buttons so it fits on one row at 1366 px. Hover a button to see its name.
+
+- 🏭 **Industry (PR 5 flyout):** 1 Industrial zone · 2 Farm (F) · 3 Food Plant (G) · 4 Construction Yard (Y).
+- **Inspect (PR 5):** homes show Residents now/capacity, and shops and factories show Workers. Every zoned building lists **Next level** requirement bars, computed by `Simulation.requirements()` from the same checks the growth code uses. Met bars are green, the main blocker is red with a hint, and a fully grown building shows "Max level".

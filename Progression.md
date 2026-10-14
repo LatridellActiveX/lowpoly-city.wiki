@@ -23,3 +23,5 @@ Code: `src/sim/progression.ts`. `world.tier` stores the **highest** tier reached
 | **Pump station** | 4,000 water (5×) | $7,500 (5×) | $400 (5×) | 1 tile, 20 pump power |
 
 **2×2 placement:** the hovered tile is the top-left corner. All four tiles must be free, and the preview shows all four. The anchor tile holds the output and upkeep, and the other three point to it (`tile.part`). Bulldozing any of the four removes the whole plant.
+
+PR 5: the Resources view, farms, food plants and the Construction Yard are available from the start (Hamlet). Lumber, stone and oil factories still need the Town tier.

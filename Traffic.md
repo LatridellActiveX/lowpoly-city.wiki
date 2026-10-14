@@ -73,3 +73,6 @@ Each junction has two dark poles, on its north-west and south-east corners. Each
 
 ### Stop lines (PR 5)
 Each road or avenue tile next to a junction has a white stop line painted across its approaching lane, just behind the junction's crosswalk. The stop lines are instanced decals whose top sits above the asphalt and the other paint, so nothing z-fights. Cars stop with their front bumper on the line: `STOP_T = 0.455 − CAR_LEN/2 − 0.01`. A car also won't enter a junction unless the lane it will leave by has room (**don't block the box**). This prevents gridlock where turning cars sit inside a junction waiting for a queue that is itself waiting on them.
+
+## Traffic signals (PR 5 fix)
+A signalled junction gets **one pole per approach**: 3 at a T-junction, 4 at a crossroads. Each pole stands on the near-right corner for traffic entering from that side. Its mast arm reaches over that approach's lane, and its single head faces the oncoming drivers. North and south approaches show the `ns` phase, east and west show `ew`, which is the same axis test cars use to stop at red (`lightState`).

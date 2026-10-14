@@ -34,3 +34,6 @@ When a later milestone changes the format, it bumps `SAVE_VERSION` and adds a st
 New tile fields are `water`, `edge`, `roadType`, `construct`, `stock` and `part`. New world fields are `clock` and `tier`.
 
 **Migrating v1–v3:** a river or lake is generated **only on empty tiles**, the highway stub is laid at the first free edge spot, and existing power plants get a full fuel bunker. Settings are stored separately (see [[Settings]]). Vehicles, deliveries in flight, resource patches and demand are not saved.
+
+## v5 (PR 5)
+New tile fields: `kind` (0 factory, 1 farm, 2 food plant), `farm` (field owner + 1, or negative for fallow), `input` (food plant hopper) and `crew` (construction crew on site). New world fields: `windDir` and `windDirVel`. Migrating from v4: missing tile fields get their defaults, sites that were already under construction get `crew = true`, and the wind heading is seeded.

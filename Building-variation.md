@@ -52,3 +52,9 @@ Each level has three variants, picked by design index modulo 3, and each is buil
 - **Level 5, small apartment blocks (70 residents):** five storeys with balconies, roof plant, an entrance canopy and a bike rack. Variant 0 is a slab block, variant 1 is brick with a glass stair core, and variant 2 has a ground-floor shopfront with an awning and a corner tower.
 
 Triangle counts now cover all 25 residential models: 29,922 at high detail and 5,120 at low detail.
+
+## PR 5 industry models (`render/industryModels.ts`)
+- **Farm:** red barn with a gable roof, white X-braced doors and a hay-loft door; a silo with rings, a dome and a ladder; a tool shed, a tractor, hay bales and a back fence.
+- **Crop fields:** tilled soil with furrows plus 8 crop ridges. The crop colour follows the season (spring green → summer → autumn gold → winter stubble), and each field has its own crop and ripeness offset. Wooden post-and-rail fences go on every edge not shared with the same farm.
+- **Food plant, 3 variants:** (0) packing hall with a sawtooth roof, steel tanks and a conveyor; (1) three silos with a catwalk and conveyor feeding a packing hall, plus a refrigeration unit; (2) long hall with roof vents and cooling units, a tank farm with a pipe bridge and a parked reefer truck. All have loading docks with bumpers and canopies, and a white refrigerated bay.
+- **Construction Yard:** gravel lot, depot shed with roll-up doors, office cabin, two parked crew trucks, brick pallets, a pipe stack, timber, a sand pile and a perimeter fence.

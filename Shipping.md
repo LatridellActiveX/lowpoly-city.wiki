@@ -21,3 +21,9 @@ Each shop sells one type, chosen by hash: 50% goods, 30% food, 20% lumber.
 ## Bigger loads (PR 5)
 
 Each truck now carries **4× more** (a load is 16 units instead of 4). Shop and factory stock caps, export and coal prices, the fuel bunker and the import interval were all scaled ×4 to match. Production and sales rates are unchanged, so **goods throughput is the same** while delivery, export, import and fuel trucks are about **4× rarer**. In the test town, 273 truck trips dropped to 84 over the same run, and exported units stayed about the same (988 before, 912 after).
+
+## Farms and food processing (PR 5)
+
+- **Farms** are industrial lots painted with Industry ▸ 🌾 Farm, or any industrial lot on a farmland patch. They're available from the start. The barn and silo face the road, and the farm claims crop **fields** behind it: 2 at level 1, 4 at level 2, 6 at level 3, in a 2-wide strip up to 3 deep. Fields go on empty, unzoned or empty-industrial land. They're owned by the farm (`tile.farm = farmIndex + 1`) and can't be built on. Bulldozing a field leaves it fallow and the farm shrinks. Bulldozing the farm frees all its fields.
+- Food output = `0.12 × 0.5 × (1 + fields)` per tick. Farms have 3 jobs per level and a quarter of a factory's pollution.
+- **Food processing plants** (Industry ▸ 🥫 Food Plant) take food first: farms truck it to the nearest plant with room in its 48-unit hopper. A plant converts 0.15 × level per tick into **packaged food**. Grocers stock packaged food as well as raw food, and it exports for $420 a load (raw food: $180).
