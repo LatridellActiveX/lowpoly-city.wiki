@@ -47,3 +47,8 @@ Save, Load and New are in the top right. The game also autosaves every 20 second
 
 - 🏭 **Industry (PR 5 flyout):** 1 Industrial zone · 2 Farm (F) · 3 Food Plant (G) · 4 Construction Yard (Y).
 - **Inspect (PR 5):** homes show Residents now/capacity, and shops and factories show Workers. Every zoned building lists **Next level** requirement bars, computed by `Simulation.requirements()` from the same checks the growth code uses. Met bars are green, the main blocker is red with a hint, and a fully grown building shows "Max level".
+
+## PR 6
+- With the Avenue tool, dragging over existing streets upgrades them.
+- WASD panning no longer gets stuck after alt-tab, menus or sliders. Held keys are cleared when the window loses focus, and controls give focus back to the map after use.
+- Zone tools show a density and depth bar above the toolbar.

@@ -76,3 +76,8 @@ Each road or avenue tile next to a junction has a white stop line painted across
 
 ## Traffic signals (PR 5 fix)
 A signalled junction gets **one pole per approach**: 3 at a T-junction, 4 at a crossroads. Each pole stands on the near-right corner for traffic entering from that side. Its mast arm reaches over that approach's lane, and its single head faces the oncoming drivers. North and south approaches show the `ns` phase, east and west show `ew`, which is the same axis test cars use to stop at red (`lightState`).
+
+## PR 6
+- **Smart traffic lights:** they count the cars queued on each approach and give green to the longest queue. Green lasts at least 5 s and at most 30 s, and stays on while cars keep arriving. No waiting approach goes more than 20 s without a green. Amber (1 s) and all-red (0.8 s) clearance are kept. This works at T and 4-way junctions. In the stress test, average red-light wait fell from 27.5 s to 6.8 s and 40 % more cars got through, with a slightly higher give-up rate (1.8 % vs 0.5 %).
+- **Avenue upgrade:** drag the Avenue tool over a street to convert it in place. You pay only the difference ($12 per tile). Bridges upgrade with no extra bridge charge.
+- **Parking:** cars park in real spaces at homes, shops and public lots. See [[Construction]] and the Parking overlay.

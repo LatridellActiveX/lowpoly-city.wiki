@@ -49,3 +49,6 @@ Checked in the sim: 400 people on one turbine at wind 0.5 run at 85% load (337/3
 **Water** pricing was updated after PR 4 raised tower capacity tenfold. The water tower now costs $4,000 + $200/mo (was $1,500 + $80). The pump station keeps the same ratio with a 20% bulk discount, at $16,000 + $850/mo (was $7,500 + $400).
 
 Taxes, power and water are all per resident (homes pay `TAX_BASE × residents/5 × rate`), so the power targets above still hold with the new 5/10/20/40/70 table. Re-checked: one water tower serves 1,000 people at 72% load (574/800), one turbine serves 400 people at 85%, one coal plant serves 2,000 at 83%, and one nuclear plant serves 8,000 at 83%.
+
+## PR 6 prices
+Road $17 per tile (was $12, now includes the $5 water main). Avenue $29. Upgrading street to avenue $12. Bridge +$48. Parking lot $120 (4 spaces). Parking garage $1,600 (40 spaces).

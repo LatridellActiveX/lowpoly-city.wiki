@@ -45,3 +45,6 @@ Each network sums its capacity and its consumers' demand. Supply is handed out n
 - **Pipes into towers:** a pipe next to a water tower or pump station draws a short stub into its base. In the simulation they were already connected.
 - **Missing-utility icons (fix):** these are now drawn as vector shapes on a canvas instead of emoji fonts, which some browsers rendered blank. They're bigger and always drawn on top. They now also appear on **empty lots and construction sites** that have a road, not just on finished buildings. Hovering with Inspect explains the cause: *"No water — not near a pipe"* or *"No power — demand exceeds supply"*.
 - The flat light circles PR 3 drew on the road under street lamps are **removed**. Lamps now have a soft halo around the bulb at night.
+
+## PR 6: roads carry water
+Every road, avenue and bridge lays a water main underneath. Connected roads form one water network, and water towers and pump stations next to a road join it. Use the Pipe tool only for runs away from roads. Old saves get pipes under their existing roads.

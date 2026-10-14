@@ -22,3 +22,7 @@ When a lot is ready to grow (it has been serviced long enough, passes its demand
 
 ### Cranes (PR 5 fix)
 The crane mast stands in the lot's back-left corner (away from the road, kept inside the tile). Its jib is aimed at the centre of the construction frame and stretched so the hook hangs over it, with only a small ±0.15 rad sway. Zoned lots are always 1×1, and the 2×2 nuclear plant is placed finished, so it never gets a crane.
+
+## PR 6
+- Each Construction Yard has a base fleet of **8 trucks** (old saves get 8 too).
+- One truck visit covers every building waiting within one tile of where it parks.
