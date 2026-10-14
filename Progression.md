@@ -25,3 +25,6 @@ Code: `src/sim/progression.ts`. `world.tier` stores the **highest** tier reached
 **2×2 placement:** the hovered tile is the top-left corner. All four tiles must be free, and the preview shows all four. The anchor tile holds the output and upkeep, and the other three point to it (`tile.part`). Bulldozing any of the four removes the whole plant.
 
 PR 5: the Resources view, farms, food plants and the Construction Yard are available from the start (Hamlet). Lumber, stone and oil factories still need the Town tier.
+
+## PR 6: farms are no longer an unlock
+The Farm and Food Plant tools are gone. Both now grow on industrial zoning from the start, driven by food demand ([[Shipping]]). The Industry menu holds **Industry** zoning and the **Construction Yard**.

@@ -33,3 +33,6 @@ A home can grow to level 4 or 5 only if all of these hold:
 | 5, apartments | City (10,000) | ≥ 1.5 | > 0 |
 
 Saves don't need a migration. Existing level 1–3 homes keep their level, but a level-3 home now holds 20 people instead of 15.
+
+## PR 6: what new industry turns into
+The Industry demand tooltip and the Inspect panel on an industrial lot say what will grow next. For example, "Food demand: 12 farm levels wanted, 4 built — new industry favours farms", or "Food supply is keeping up — new industry favours factories". See [[Shipping]].

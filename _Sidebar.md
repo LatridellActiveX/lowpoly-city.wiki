@@ -17,6 +17,7 @@
 - [[Progression]]
 - [[Zone demand|Zone-demand]]
 - [[Settings]]
+* [[Sound]]
 - [[Game log|Game-log]]
 - [[Save format]]
 - [[Proposed Additions / New Features|Proposed-Additions---New-Features]]

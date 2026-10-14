@@ -27,3 +27,11 @@ Each truck now carries **4× more** (a load is 16 units instead of 4). Shop and 
 - **Farms** are industrial lots painted with Industry ▸ 🌾 Farm, or any industrial lot on a farmland patch. They're available from the start. The barn and silo face the road, and the farm claims crop **fields** behind it: 2 at level 1, 4 at level 2, 6 at level 3, in a 2-wide strip up to 3 deep. Fields go on empty, unzoned or empty-industrial land. They're owned by the farm (`tile.farm = farmIndex + 1`) and can't be built on. Bulldozing a field leaves it fallow and the farm shrinks. Bulldozing the farm frees all its fields.
 - Food output = `0.12 × 0.5 × (1 + fields)` per tick. Farms have 3 jobs per level and a quarter of a factory's pollution.
 - **Food processing plants** (Industry ▸ 🥫 Food Plant) take food first: farms truck it to the nearest plant with room in its 48-unit hopper. A plant converts 0.15 × level per tick into **packaged food**. Grocers stock packaged food as well as raw food, and it exports for $420 a load (raw food: $180).
+
+## PR 6: farms and food plants grow by themselves
+There are no Farm or Food Plant buttons now. Zone ordinary **Industry**, and each new industrial building picks one of three kinds, weighted by what the city is short of:
+- **Food demand:** one farm level per **180 residents**. When farm levels fall short, farms are favoured (weight 0.15 + 3 × shortfall, ×2.5 on a farmland patch). A farm also needs at least 16 free cells behind its barn for fields.
+- **Packaged-food demand:** one food-plant level per **4 farm levels**. When processing falls short, food plants are favoured (0.1 + 3 × shortfall).
+- **Factories** always weigh 1.
+
+The pick uses the city's seeded RNG, so it is repeatable. Fields spread onto nearby industrial or unzoned cells. Farms and plants that were placed by hand in older saves keep working, and their old Farm / Food Plant cells still only grow those kinds.

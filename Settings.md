@@ -19,3 +19,7 @@ Code: `src/sim/settings.ts` holds the data and `src/ui/menu.ts` draws the panel.
 | 🏙 Detail | High / Low | High | **High** draws the detailed building and road models when you're zoomed in, and switches to the simple models when you zoom far out (camera zoom below 0.8). **Low** always uses the simple models, which is faster on slow PCs. |
 
 These are stored in `localStorage` (`lowpoly-city-settings`) along with the other settings. Older saved settings get the defaults.
+
+## 🔊 Sound (PR 6)
+- **Master volume**, **UI sounds** and **Effects** sliders (0–100 %), plus **Mute all sound**.
+- Saved in your browser (`lowpoly-city-audio`) apart from the save file. See [[Sound]].
