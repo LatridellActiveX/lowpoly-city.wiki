@@ -63,3 +63,15 @@ These three templates are added at the **end** of `TEMPLATES`, so older template
 * **Overlay and Inspect:** the Garbage overlay tints tiles by garbage level. Inspect shows a tile's garbage and the dump's trip and collection stats.
 * **Saves:** older saves load with garbage at 0 because `emptyTile` merges in the default.
 * **Tests:** `npm run test:v15b` (stage E section).
+
+## Residential detail on every side
+* Homes, rowhouses, apartment blocks, mid-rises and towers now have detail on the **back and sides** too (`allSides()` in `buildings.ts`):
+  * back windows on every floor
+  * side windows
+  * a back door with a step, a patio door and slab (on wider houses), or a glazed rear entrance with a canopy (on apartments)
+  * back balconies on apartments
+  * downpipes, a side AC unit and a roof vent
+* Towers get window bands on all four faces, plus back balcony slabs and a rear door.
+* The new windows use the lit glass colour, so they glow at night.
+* The low Detail setting keeps only the windows and drops the other extras.
+* Triangle counts for all residential models: high detail 68k → 107k, low detail 12.8k → 28.5k. Instancing is unchanged (still one geometry per design and level).
